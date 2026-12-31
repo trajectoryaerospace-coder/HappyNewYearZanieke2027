@@ -33,7 +33,7 @@
       overflow-x: hidden;
       font-family: 'Nunito', sans-serif;
       color: var(--soft-cream);
-      background-color: #111224;
+      background-color: #0b0c18;
     }
 
     /* Fixed Scroll-Reactive Moody-Pastel Midnight Gradient */
@@ -82,7 +82,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 480px;
+      max-width: 430px;
       height: 3px;
       background: rgba(255, 255, 255, 0.06);
       z-index: 50;
@@ -97,16 +97,18 @@
       transition: width 0.08s linear;
     }
 
-    /* Centered Mobile-Only Shell */
+    /* Centered Mobile-Only Phone Viewport Shell */
     #mobile-shell {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 480px;
+      max-width: 430px;
       margin: 0 auto;
       min-height: 100vh;
       overflow-x: hidden;
       padding-bottom: 5rem;
+      background: rgba(13, 12, 24, 0.36);
+      box-shadow: 0 0 0 1px rgba(214, 184, 142, 0.14), 0 24px 70px rgba(0, 0, 0, 0.72);
     }
 
     /* Clean Rounded Playful Hero Heading */
@@ -220,6 +222,7 @@
 
     /* Top Date Placeholder Pill */
     .date-pill {
+      min-height: 28px;
       background: rgba(214, 184, 142, 0.1);
       border: 1px solid rgba(214, 184, 142, 0.25);
       border-radius: 9999px;
@@ -228,7 +231,12 @@
     /* Snug Photo Border (hugs image natural aspect ratio) */
     .photo-wrap {
       position: relative;
-      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(214, 184, 142, 0.28);
@@ -238,7 +246,8 @@
 
     .photo-wrap img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: auto;
       border-radius: 14px;
     }
@@ -249,11 +258,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      min-height: 210px;
-      padding: 2rem 1rem;
+      width: 240px;
+      max-width: 100%;
+      min-height: 190px;
+      padding: 1.75rem 1.25rem;
       border-radius: 14px;
-      background: linear-gradient(145deg, rgba(32, 27, 48, 0.9), rgba(20, 19, 34, 0.95));
+      background: linear-gradient(145deg, rgba(32, 27, 48, 0.92), rgba(20, 19, 34, 0.96));
       color: var(--soft-text);
       text-align: center;
     }
@@ -293,24 +303,24 @@
 
     #lightbox-content {
       position: relative;
-      max-width: 96vw;
+      max-width: 94vw;
       max-height: 90vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       border-radius: 26px;
-      padding: 10px;
-      background: rgba(24, 21, 38, 0.92);
+      padding: 12px;
+      background: rgba(24, 21, 38, 0.95);
       border: 1.5px solid rgba(214, 184, 142, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
 
     #lightbox-img {
-      max-width: 88vw;
-      max-height: 78vh;
       width: auto;
       height: auto;
+      max-width: 88vw;
+      max-height: 72vh;
       border-radius: 18px;
       display: block;
     }
@@ -344,12 +354,8 @@
         <span class="text-xs tracking-[0.22em] uppercase font-semibold">Scroll</span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </div>
-    </header>
-
-    <!-- 34-Image Vertical Scrapbook Timeline -->
-    <section id="timeline-container" aria-label="34 Memories Timeline">
+    <!-- 36-Image Vertical Scrapbook Timeline -->
+    <section id="timeline-container" aria-label="36 Memories Timeline">
       <svg id="connector-svg" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="mutedStringGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -389,8 +395,12 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
+      <div class="w-full flex items-center justify-between gap-2 mb-2 px-1">
+        <span id="lightbox-alt" class="text-xs font-bold text-[#d6b88e] bg-white/5 border border-[#d6b88e]/25 rounded-full px-2.5 py-0.5 font-['Quicksand']"></span>
+        <span id="lightbox-date" class="text-xs text-[#e2d6c8]/85 italic min-h-[1rem]"></span>
+      </div>
       <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" class="mt-2.5 text-sm font-semibold text-[#d8d1e0] font-['Quicksand']"></p>
+      <p id="lightbox-caption" class="mt-2.5 text-[13.5px] italic text-[#d8d1e0]/90 text-center px-2 min-h-[1.25rem]"></p>
     </div>
   </div>
 
@@ -453,13 +463,17 @@
        ========================================================================= */
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxAlt = document.getElementById('lightbox-alt');
+    const lightboxDate = document.getElementById('lightbox-date');
     const lightboxCaption = document.getElementById('lightbox-caption');
     const lightboxClose = document.getElementById('lightbox-close');
 
-    function openLightbox(src, altText) {
+    function openLightbox(src, altText, dateText, captionText) {
       lightboxImg.src = src;
       lightboxImg.alt = altText;
-      lightboxCaption.textContent = altText;
+      lightboxAlt.textContent = altText;
+      lightboxDate.textContent = dateText || '';
+      lightboxCaption.textContent = captionText || '';
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -467,6 +481,9 @@
     function closeLightbox() {
       lightbox.classList.remove('open');
       lightboxImg.src = '';
+      lightboxAlt.textContent = '';
+      lightboxDate.textContent = '';
+      lightboxCaption.textContent = '';
       document.body.style.overflow = '';
     }
 
@@ -483,24 +500,41 @@
     });
 
     /* =========================================================================
-       3. GENERATE 34 STATIC SCRAPBOOK CARDS (1.jpeg -> 34.jpeg)
+       3. GENERATE 36 STATIC SCRAPBOOK CARDS (1.jpeg -> 36.jpeg)
        ========================================================================= */
+    const TOTAL_IMAGES = 36;
     const cardsListEl = document.getElementById('cards-list');
-    const tiltPattern = [-2.1, 2.2, -1.4, 2.5, -2.3, 1.5, -1.8, 2.0];
-    const spacingPattern = [46, 62, 54, 70, 50, 64, 58, 68];
+    const tiltPattern = [-2.1, 2.2, -1.4, 2.5, -2.3, 1.5, -1.8, 2.0, -1.6, 2.3];
+    const spacingPattern = [46, 66, 52, 74, 48, 68, 56, 72, 44, 62];
+    const offsetPattern = [
+      'margin-right: auto; margin-left: 2%;',
+      'margin-left: auto; margin-right: 2%;',
+      'margin-left: auto; margin-right: auto;',
+      'margin-right: auto; margin-left: 6%;',
+      'margin-left: auto; margin-right: 6%;'
+    ];
 
-    for (let i = 1; i <= 34; i++) {
+    function buildPlaceholderElement(index, fileName) {
+      const box = document.createElement('div');
+      box.className = 'photo-fallback';
+      box.innerHTML = `
+        <span class="font-['Quicksand'] text-lg font-bold text-[#d6b88e]">${index}</span>
+        <span class="font-['Quicksand'] text-sm font-semibold text-[#ece5dc] mt-1">${fileName}</span>
+      `;
+      return box;
+    }
+
+    for (let i = 1; i <= TOTAL_IMAGES; i++) {
       const fileName = `${i}.jpeg`;
+      const altText = `${i}.`;
+      const dateSlotText = '';
+      const captionSlotText = '';
+
       const wrap = document.createElement('article');
       wrap.className = 'memory-card-wrap';
 
-      const isLeft = i % 2 === 1;
-      const alignStyle = (i % 3 === 0)
-        ? 'margin-left: auto; margin-right: auto;'
-        : isLeft
-          ? 'margin-right: auto; margin-left: 2%;'
-          : 'margin-left: auto; margin-right: 2%;';
-      const bottomGap = i < 34 ? spacingPattern[(i - 1) % spacingPattern.length] : 24;
+      const alignStyle = offsetPattern[(i * 3 + (i % 2)) % offsetPattern.length];
+      const bottomGap = i < TOTAL_IMAGES ? spacingPattern[(i * 7 + 2) % spacingPattern.length] : 24;
       const tilt = tiltPattern[(i - 1) % tiltPattern.length];
 
       wrap.style.cssText = `${alignStyle} margin-bottom: ${bottomGap}px; --card-tilt: ${tilt}deg;`;
@@ -509,10 +543,10 @@
         <div class="anchor-dot" aria-hidden="true"></div>
         <div class="memory-card">
           <div class="memory-inner">
-            <!-- Top Date Area -->
+            <!-- Top Date Slot -->
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div class="date-pill flex-1 text-center px-3 py-1">
-                <span class="text-[12px] text-[#e2d6c8]/85 italic">Date coming soon...</span>
+              <div class="date-pill flex-1 flex items-center justify-center px-3 py-1">
+                <span class="date-slot text-[12px] text-[#e2d6c8]/85 italic">${dateSlotText}</span>
               </div>
               <span class="text-[11px] font-bold text-[#d6b88e] bg-white/5 border border-[#d6b88e]/25 rounded-full px-2.5 py-0.5">
                 #${String(i).padStart(2, '0')}
@@ -523,17 +557,15 @@
             <div class="photo-wrap" data-index="${i}">
               <img
                 src="${fileName}"
-                alt="${i}."
+                alt="${altText}"
                 loading="lazy"
                 draggable="false"
               />
             </div>
 
-            <!-- Bottom Border / Caption Area -->
-            <div class="mt-2.5 pt-2 border-t border-[#d6b88e]/20 text-center px-1">
-              <p class="text-[13.5px] italic text-[#d8d1e0]/85 leading-snug">
-                Caption coming soon...
-              </p>
+            <!-- Bottom Caption / Description Slot -->
+            <div class="mt-2.5 pt-2 border-t border-[#d6b88e]/20 text-center px-1 min-h-[30px] flex items-center justify-center">
+              <p class="caption-slot text-[13.5px] italic text-[#d8d1e0]/85 leading-snug">${captionSlotText}</p>
             </div>
           </div>
         </div>
@@ -541,29 +573,48 @@
 
       const photoWrap = wrap.querySelector('.photo-wrap');
       const img = photoWrap.querySelector('img');
+      let hasLoadedImage = false;
+      let fallbackSrc = '';
 
       // Redraw SVG string once each image finishes loading its natural height
       img.addEventListener('load', () => {
+        hasLoadedImage = true;
+        fallbackSrc = img.currentSrc || img.src;
         requestAnimationFrame(drawConnectorString);
       });
 
-      // Fallback placeholder box if local file is missing
+      // Clean rounded dark fallback box showing index and filename if missing
       img.addEventListener('error', () => {
-        photoWrap.innerHTML = `
-          <div class="photo-fallback">
-            <span class="text-2xl mb-2 opacity-60">📷</span>
-            <span class="font-['Quicksand'] text-base font-bold text-[#ece5dc]">${fileName}</span>
-            <span class="text-xs text-[#c29bb0]/80 mt-1">Photo ${i} placeholder</span>
-          </div>
-        `;
+        hasLoadedImage = false;
+        photoWrap.innerHTML = '';
+        photoWrap.appendChild(buildPlaceholderElement(i, fileName));
         requestAnimationFrame(drawConnectorString);
       });
 
-      // Tap to expand in lightbox (only if image loaded)
+      // Tap to expand in lightbox (supports loaded image and fallback placeholder)
       photoWrap.addEventListener('click', () => {
         const currentImg = photoWrap.querySelector('img');
-        if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
-          openLightbox(currentImg.currentSrc || currentImg.src, `${i}.`);
+        if (hasLoadedImage && currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
+          openLightbox(currentImg.currentSrc || currentImg.src, altText, dateSlotText, captionSlotText);
+        } else {
+          // Render a clean dark placeholder canvas data URL for lightbox expansion
+          const phCanvas = document.createElement('canvas');
+          phCanvas.width = 480;
+          phCanvas.height = 600;
+          const pctx = phCanvas.getContext('2d');
+          const grad = pctx.createLinearGradient(0, 0, 480, 600);
+          grad.addColorStop(0, '#221c36');
+          grad.addColorStop(1, '#141324');
+          pctx.fillStyle = grad;
+          pctx.fillRect(0, 0, 480, 600);
+          pctx.fillStyle = '#d6b88e';
+          pctx.font = 'bold 48px Quicksand, sans-serif';
+          pctx.textAlign = 'center';
+          pctx.fillText(String(i), 240, 280);
+          pctx.fillStyle = '#ece5dc';
+          pctx.font = '600 24px Quicksand, sans-serif';
+          pctx.fillText(fileName, 240, 330);
+          openLightbox(fallbackSrc || phCanvas.toDataURL('image/png'), altText, dateSlotText, captionSlotText);
         }
       });
 
